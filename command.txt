@@ -1,1 +1,18 @@
 dvc diff 713309651b39624a9d9c25bdd143c81751197ba6 b757d618c4650f2b3517d9c52c8ba02e5672c29e --json | Out-File dataset_diff.json -Encoding utf8
+
+gh repo create dvc_exer --public --source=. --remote=origin --push
+
+git init
+git remote add origin https://dagshub.com/crazyAI427/dvc_exer.git
+
+dvc init
+dvc remote add -d origin-dvc https://dagshub.com/crazyAI427/dvc_exer.dvc
+dvc remote modify origin-dvc auth basic
+dvc remote modify origin-dvc user crazyAI427
+dvc remote modify origin-dvc password <YOUR_TOKEN>
+
+dvc add data
+git add .dvc .dvcignore .dvc/config data.dvc .gitignore
+git commit -m "Initial project with DVC data"
+git push -u origin main
+dvc push
